@@ -299,6 +299,60 @@ export default function Home() {
         </div>
       </div>
 
+      <section className="about section-shell section-space" id="about">
+        <div className="section-heading">
+          <p className="eyebrow"><span>01</span> THE PERSON BEHIND THE PIXELS</p>
+          <h2>A LITTLE<br /><span>ABOUT ME.</span></h2>
+        </div>
+        <div className="about-content">
+          <div className="about-portrait">
+            <div className="portrait-frame">
+              <Image
+                className="portrait-image"
+                src="/keshma-salgado-portrait.png"
+                alt="Portrait of Keshma Eesara Salgado"
+                fill
+                sizes="(max-width: 760px) 80vw, 400px"
+              />
+              <div className="portrait-orbit orbit-a" />
+              <div className="portrait-orbit orbit-b" />
+              <span className="portrait-label">KESHMA · SRI LANKA</span>
+              <span className="portrait-caption">DESIGN MEETS STORYTELLING <Sparkles size={13} /></span>
+            </div>
+            <div className="portrait-stamp"><span>CREATIVE</span><i>✳</i><span>CURIOUS</span></div>
+          </div>
+          <div className="about-text">
+            <span className="about-intro">HELLO, I&apos;M KESHMA <span className="hello-mark">✳</span></span>
+            <p className="about-lead">
+              I&apos;m Keshma Eesara Salgado, a Software Engineering undergraduate with a
+              passion for creative design, video editing, digital storytelling and modern
+              visual communication.
+            </p>
+            <p>
+              I enjoy combining creativity and technology to produce engaging digital
+              experiences. From video editing and motion graphics to digital content
+              creation, I continuously explore new tools and techniques to bring creative
+              ideas to life.
+            </p>
+            <p>
+              My technical background also allows me to understand digital platforms,
+              user experiences and modern creative workflows.
+            </p>
+            <motion.div
+              className="about-facts"
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.5 }}
+            >
+              <div><span className="fact-icon"><Palette size={16} /></span><span>DESIGN + TECHNOLOGY<small>A CREATIVE CROSSOVER</small></span></div>
+              <div><span className="fact-icon"><Aperture size={16} /></span><span>BASED IN SRI LANKA<small>INSPIRED BY EVERYWHERE</small></span></div>
+              <div><span className="fact-icon"><Sparkles size={16} /></span><span>ALWAYS EXPLORING<small>CURIOUS BY NATURE</small></span></div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
     </main>
   );
 }
