@@ -544,6 +544,60 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="contact section-shell section-space" id="contact">
+        <div className="contact-top">
+          <p className="eyebrow"><span>07</span> GOOD THINGS START WITH A CONVERSATION</p>
+          <div className="contact-heading-wrap">
+            <h2>HAVE A CREATIVE<br />PROJECT IN <span>MIND?</span></h2>
+            <p>Let&apos;s turn your next idea into something visually remarkable.</p>
+          </div>
+        </div>
+        <div className="contact-grid">
+          <div className="contact-details">
+            <span className="contact-label">SAY HELLO</span>
+            <a className="contact-email" href="mailto:keshmasalgado11@gmail.com">keshmasalgado11<br className="desktop-break" />@gmail.com <ArrowUpRight size={18} /></a>
+            <div className="contact-socials">
+              {socialLinks.map(({ name, href, mark }) => (
+                <a key={name} href={href} target="_blank" rel="noreferrer" aria-label={name}>
+                  <span className="social-mark" aria-hidden="true">{mark}</span><span>{name}</span><MoveUpRight size={13} />
+                </a>
+              ))}
+            </div>
+            <div className="contact-location"><span className="availability-dot" /> BASED IN SRI LANKA · OPEN TO CREATIVE OPPORTUNITIES</div>
+          </div>
+          <form className="contact-form" onSubmit={handleContactSubmit}>
+            <div className="form-row">
+              <label>Your name<input name="name" type="text" placeholder="How should I address you?" autoComplete="name" required /></label>
+              <label>Email address<input name="email" type="email" placeholder="you@company.com" autoComplete="email" required /></label>
+            </div>
+            <label>What are you looking to create?
+              <select name="projectType" defaultValue="" required>
+                <option value="" disabled>Select a project type</option>
+                <option>Graphic design</option>
+                <option>Video editing</option>
+                <option>Motion graphics</option>
+                <option>AI creative production</option>
+                <option>Something else</option>
+              </select>
+            </label>
+            <label>A little about your project<textarea name="message" rows={3} placeholder="Tell me what you're imagining..." required /></label>
+            <div className="form-submit-row">
+              <button className="button button-primary" type="submit">Send an enquiry <ArrowUpRight size={15} /></button>
+              <span>Opens a pre-filled message in your email app.</span>
+            </div>
+            {formMessage && <p className="form-message" role="status"><Check size={14} />{formMessage}</p>}
+          </form>
+        </div>
+      </section>
+
+      <footer className="site-footer section-shell">
+        <a className="wordmark footer-wordmark" href="#home" aria-label="Back to top">
+          <span className="wordmark-mark">K<span>.</span></span>
+          <span className="wordmark-copy">KESHMA SALGADO<small>DESIGNING IDEAS INTO VISUAL EXPERIENCES</small></span>
+        </a>
+        <span className="footer-note">MADE WITH CURIOSITY <span>✳</span> SRI LANKA</span>
+        <a href="#home" className="back-top">BACK TO TOP <ArrowUp size={13} /></a>
+      </footer>
     </main>
   );
 }
