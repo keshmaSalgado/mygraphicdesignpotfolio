@@ -481,6 +481,34 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="toolkit section-shell section-space">
+        <div className="section-heading section-heading-row">
+          <div>
+            <p className="eyebrow"><span>05</span> TOOLS OF THE TRADE</p>
+            <h2>MADE WITH<br /><span>INTENTION.</span></h2>
+          </div>
+          <p className="section-aside">A growing creative toolkit.<br />The magic is in the making.</p>
+        </div>
+        <div className="tool-grid">
+          {tools.map((tool, index) => (
+            <motion.div
+              className="tool-card"
+              key={tool.name}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.4, delay: index * 0.05 }}
+              whileHover={{ y: -5 }}
+            >
+              <span className={`tool-mark ${tool.color}`}>{tool.mark}</span>
+              <span className="tool-name">{tool.name}</span>
+              <ArrowUpRight size={13} className="tool-arrow" />
+            </motion.div>
+          ))}
+        </div>
+        <p className="tool-note"><Blend size={14} /> Tools change. Curiosity stays.</p>
+      </section>
+
     </main>
   );
 }
