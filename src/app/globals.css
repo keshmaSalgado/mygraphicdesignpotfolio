@@ -120,3 +120,31 @@ h1, h2, h3, p { margin-top: 0; }
 .ticker-group i { color: var(--purple); font-style: normal; font-size: 12px; }
 @keyframes ticker-scroll { to { transform: translateX(-50%); } }
 
+.section-heading { margin-bottom: 58px; }
+.eyebrow { margin-bottom: 21px; }
+.eyebrow > span { color: var(--purple); margin-right: 12px; }
+.section-heading h2, .contact h2 { font-size: clamp(44px, 6.1vw, 73px); line-height: .94; letter-spacing: -.075em; font-weight: 650; margin: 0; }
+.section-heading h2 > span, .contact h2 > span { color: var(--purple); }
+.about-content { display: grid; grid-template-columns: .82fr 1.18fr; gap: 92px; align-items: center; }
+.about-portrait { position: relative; max-width: 400px; }
+.portrait-frame { position: relative; aspect-ratio: .88; overflow: hidden; border: 1px solid rgba(255,255,255,.12); background: radial-gradient(ellipse at 48% 38%, rgba(151,116,226,.32), transparent 40%), linear-gradient(145deg, #24202f, #111116 75%); display: grid; place-items: center; }
+.portrait-frame:before { content: ""; position: absolute; inset: 15px; border: 1px solid rgba(255,255,255,.09); z-index: 2; }
+.portrait-frame:after { content: ""; position: absolute; width: 67%; height: 67%; border-radius: 50%; background: rgba(137,105,213,.13); filter: blur(40px); }
+.portrait-orbit { position: absolute; width: 74%; height: 40%; border: 1px solid rgba(190,171,255,.37); border-radius: 50%; transform: rotate(-34deg); z-index: 1; }
+.orbit-b { width: 66%; height: 52%; transform: rotate(48deg); border-color: rgba(255,171,126,.25); }
+.portrait-image { z-index: 0; object-fit: cover; object-position: center 26%; filter: saturate(.88) contrast(1.04); }
+.portrait-label { position: absolute; left: 27px; top: 27px; z-index: 3; padding: 7px 9px; background: rgba(9,9,12,.54); border: 1px solid rgba(255,255,255,.16); font-size: 7px; letter-spacing: .14em; }
+.portrait-caption { position: absolute; left: 28px; bottom: 27px; z-index: 3; display: flex; align-items: center; gap: 8px; font-size: 7px; letter-spacing: .15em; color: #ded8eb; }
+.portrait-caption svg { color: #eab48a; }
+.portrait-stamp { position: absolute; right: -38px; bottom: 38px; z-index: 4; width: 90px; height: 90px; border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; background: #b6a4ff; color: #17131f; font-size: 7px; font-weight: 700; letter-spacing: .13em; transform: rotate(9deg); }
+.portrait-stamp i { font-size: 17px; font-style: normal; }
+.about-text { max-width: 610px; }
+.about-intro { color: #c7c3d0; font-size: 9px; letter-spacing: .17em; }
+.hello-mark { color: #f5aa7c; font-size: 14px; margin-left: 6px; }
+.about-text p { max-width: 590px; color: #a9a6b0; font-size: 13px; line-height: 1.85; margin: 18px 0 0; }
+.about-text .about-lead { color: #efedf2; font-size: 18px; line-height: 1.58; letter-spacing: -.025em; margin-top: 20px; }
+.about-facts { margin-top: 34px; padding-top: 23px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.about-facts > div { display: flex; align-items: flex-start; gap: 10px; color: #e2dfea; font-size: 8px; letter-spacing: .08em; line-height: 1.45; }
+.fact-icon { display: grid; place-items: center; width: 29px; height: 29px; flex: 0 0 29px; border: 1px solid rgba(166,138,255,.25); color: var(--purple); }
+.about-facts small { display: block; margin-top: 5px; color: #817e89; font-size: 7px; letter-spacing: .1em; }
+
