@@ -1,69 +1,304 @@
+"use client";
+
+import { FormEvent, useState } from "react";
 import Image from "next/image";
+import {
+  ArrowDown,
+  ArrowDownRight,
+  ArrowUp,
+  ArrowUpRight,
+  Aperture,
+  AudioLines,
+  Blend,
+  Check,
+  CirclePlay,
+  Clapperboard,
+  Film,
+  Menu,
+  MoveUpRight,
+  Palette,
+  Play,
+  Sparkles,
+  WandSparkles,
+  X,
+} from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+
+const projects = [
+  {
+    number: "01",
+    title: "Social media campaign",
+    category: "Social Media Design",
+    type: "Campaign concept",
+    className: "campaign",
+    image:
+      "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1200&q=85",
+    description: "A bold, visual-first direction for a social campaign.",
+  },
+  {
+    number: "02",
+    title: "Creative advertisement",
+    category: "Graphic Design",
+    type: "Art direction",
+    className: "advertisement",
+    image:
+      "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=85",
+    description: "Editorial styling and considered campaign layouts.",
+  },
+  {
+    number: "03",
+    title: "Stories in motion",
+    category: "Video Editing",
+    type: "Video & storytelling",
+    className: "film",
+    image:
+      "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=85",
+    description: "A cinematic frame for visual stories and moving image.",
+  },
+  {
+    number: "04",
+    title: "Type in motion",
+    category: "Motion Graphics",
+    type: "Motion design",
+    className: "motion",
+    image:
+      "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1200&q=85",
+    description: "An exploration of rhythm, type and graphic movement.",
+  },
+  {
+    number: "05",
+    title: "Synthetic / natural",
+    category: "AI Creative Projects",
+    type: "Creative experiment",
+    className: "ai",
+    image:
+      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=85",
+    description: "A study in surreal imagery and AI-assisted art direction.",
+  },
+];
+
+const filters = [
+  "All work",
+  "Graphic Design",
+  "Video Editing",
+  "Motion Graphics",
+  "Social Media Design",
+  "AI Creative Projects",
+];
+
+const services = [
+  {
+    number: "01",
+    title: "Graphic design",
+    description:
+      "Visual identities and digital-first creative built to make a lasting impression.",
+    items: ["Social media creatives", "Promotional graphics", "Digital ads", "Branding concepts"],
+    Icon: Palette,
+    tone: "violet",
+  },
+  {
+    number: "02",
+    title: "Video editing",
+    description:
+      "Thoughtful edits that bring together story, sound and a distinctive visual rhythm.",
+    items: ["Video editing", "Cinematic transitions", "Colour grading", "Audio synchronisation"],
+    Icon: Clapperboard,
+    tone: "blue",
+  },
+  {
+    number: "03",
+    title: "Motion graphics",
+    description:
+      "Expressive movement and animated graphics that give ideas a little more life.",
+    items: ["Animated typography", "Motion design", "Visual effects", "Promo content"],
+    Icon: AudioLines,
+    tone: "orange",
+  },
+  {
+    number: "04",
+    title: "AI creative production",
+    description:
+      "Curious, considered experimentation with emerging tools and creative workflows.",
+    items: ["AI-assisted video", "Visual concepts", "Creative experiments", "Content workflows"],
+    Icon: WandSparkles,
+    tone: "mint",
+  },
+];
+
+const tools = [
+  { name: "Photoshop", mark: "Ps", color: "tool-ps" },
+  { name: "Illustrator", mark: "Ai", color: "tool-ai" },
+  { name: "Premiere Pro", mark: "Pr", color: "tool-pr" },
+  { name: "After Effects", mark: "Ae", color: "tool-ae" },
+  { name: "DaVinci Resolve", mark: "DaV", color: "tool-davinci" },
+  { name: "AI creative tools", mark: "✳", color: "tool-ai-tools" },
+  { name: "Figma", mark: "F", color: "tool-figma" },
+];
+
+const socialLinks = [
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/keshma-salgado-6541932a8/",
+    mark: "in",
+  },
+  { name: "GitHub", href: "https://github.com/keshmaSalgado", mark: "GH" },
+  { name: "YouTube", href: "https://www.youtube.com/@case-k2t", mark: "▶" },
+];
 
 export default function Home() {
+  const [activeFilter, setActiveFilter] = useState("All work");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [formMessage, setFormMessage] = useState("");
+
+  const visibleProjects =
+    activeFilter === "All work"
+      ? projects
+      : projects.filter((project) => project.category === activeFilter);
+
+  function handleContactSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const name = String(formData.get("name") ?? "");
+    const email = String(formData.get("email") ?? "");
+    const projectType = String(formData.get("projectType") ?? "Not specified");
+    const message = String(formData.get("message") ?? "");
+    const subject = encodeURIComponent(`Creative project enquiry — ${projectType}`);
+    const body = encodeURIComponent(
+      `Hello Keshma,\n\n${message}\n\nFrom: ${name}\nEmail: ${email}\nProject type: ${projectType}`,
+    );
+    setFormMessage("Your email app is opening with the project details.");
+    window.location.href = `mailto:keshmasalgado11@gmail.com?subject=${subject}&body=${body}`;
+  }
+
+  function closeMenu() {
+    setMenuOpen(false);
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main>
+      <header className="site-header">
+        <a className="wordmark" href="#home" aria-label="Keshma Salgado, home">
+          <span className="wordmark-mark">K<span>.</span></span>
+          <span className="wordmark-copy">KESHMA SALGADO<small>CREATIVE PORTFOLIO</small></span>
+        </a>
+        <nav className={`main-nav${menuOpen ? " is-open" : ""}`} aria-label="Main navigation">
+          <a href="#about" onClick={closeMenu}>About</a>
+          <a href="#services" onClick={closeMenu}>Services</a>
+          <a href="#work" onClick={closeMenu}>Selected work</a>
+          <a href="#case" onClick={closeMenu}>YouTube</a>
+          <a href="#contact" onClick={closeMenu}>Contact</a>
+        </nav>
+        <a className="header-cta" href="#contact">Let&apos;s talk <ArrowUpRight size={14} /></a>
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? <X size={21} /> : <Menu size={21} />}
+        </button>
+      </header>
+
+      <section className="hero section-shell" id="home">
+        <div className="hero-copy">
+          <motion.div
+            className="availability"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <span className="availability-dot" />
+            AVAILABLE FOR CREATIVE OPPORTUNITIES
+          </motion.div>
+          <motion.p
+            className="hero-eyebrow"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.12, duration: 0.6 }}
           >
-            Documentation
-          </a>
+            INDEPENDENT CREATIVE <span>✳</span> SRI LANKA
+          </motion.p>
+          <motion.h1
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.18, duration: 0.7 }}
+          >
+            DESIGNING
+            <br />
+            IDEAS INTO
+            <br />
+            <span className="heading-accent">VISUAL</span>{" "}
+            <span className="heading-outline">EXPERIENCES.</span>
+          </motion.h1>
+          <motion.div
+            className="hero-bottom"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.32, duration: 0.65 }}
+          >
+            <p>
+              I&apos;m Keshma — a creative designer, video editor and digital storyteller
+              passionate about transforming ideas into engaging visual experiences.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#work">
+                Explore my work <ArrowDownRight size={16} />
+              </a>
+              <a className="button button-quiet" href="#contact">
+                Contact me <ArrowUpRight size={15} />
+              </a>
+            </div>
+          </motion.div>
         </div>
-      </main>
-    </div>
+
+        <motion.div
+          className="hero-art"
+          initial={{ opacity: 0, scale: 0.96, rotate: 1 }}
+          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+          transition={{ duration: 1, ease: [0.2, 0.7, 0.2, 1] }}
+          aria-label="Abstract creative composition"
+        >
+          <div className="hero-art-glow" />
+          <div className="hero-art-grid" />
+          <motion.div
+            className="orb orb-one"
+            animate={{ y: [0, -12, 0], rotate: [0, 9, 0] }}
+            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <motion.div
+            className="orb orb-two"
+            animate={{ y: [0, 14, 0], rotate: [0, -10, 0] }}
+            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <div className="art-ring art-ring-one" />
+          <div className="art-ring art-ring-two" />
+          <div className="hero-art-label"><span>01 / 04</span><span>THE CREATIVE MIND</span></div>
+          <div className="hero-art-title">IDEAS<br /><i>in motion.</i></div>
+          <div className="floating-chip chip-ps"><span>Ps</span> IMAGE MAKING</div>
+          <div className="floating-chip chip-ae"><span>Ae</span> MOTION DESIGN</div>
+          <div className="floating-chip chip-play"><Play size={12} fill="currentColor" /> STORYTELLING</div>
+          <div className="hero-art-bottom"><span>CREATIVE DIRECTION</span><span>COLOMBO, LK</span></div>
+          <span className="art-sparkle sparkle-one">✳</span>
+          <span className="art-sparkle sparkle-two">✳</span>
+        </motion.div>
+
+        <div className="hero-side-note"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} /></div>
+        <div className="hero-index"><span>01</span> — 05</div>
+      </section>
+
+      <div className="ticker" aria-label="Creative disciplines">
+        <div className="ticker-track">
+          {[0, 1].map((repeat) => (
+            <div className="ticker-group" key={repeat} aria-hidden={repeat === 1}>
+              <span>VISUAL DESIGN</span><i>✳</i><span>VIDEO EDITING</span><i>✳</i>
+              <span>STORYTELLING</span><i>✳</i><span>MOTION CULTURE</span><i>✳</i>
+              <span>CREATIVE TECHNOLOGY</span><i>✳</i>
+            </div>
+          ))}
+        </div>
+      </div>
+
+    </main>
   );
 }
