@@ -447,6 +447,40 @@ export default function Home() {
         <a className="work-foot-link" href="#contact">Have a project in mind? <span>Let&apos;s make it happen <ArrowUpRight size={14} /></span></a>
       </section>
 
+      <section className="case-section" id="case">
+        <div className="case-inner section-shell">
+          <div className="case-copy">
+            <p className="eyebrow"><span>04</span> A STORY IN EVERY FRAME</p>
+            <div className="case-brand"><span className="case-brand-icon"><CirclePlay size={24} /></span><span>CASE<small>STORIES THAT STAY WITH YOU</small></span></div>
+            <h2>THE DETAILS<br />HIDE IN THE<br /><span>DARK.</span></h2>
+            <p className="case-description">
+              I create video content exploring documented crime and mystery cases,
+              combining visual storytelling, research and engaging video presentation.
+            </p>
+            <a className="button button-light" href="https://www.youtube.com/@case-k2t" target="_blank" rel="noreferrer">
+              Visit CASE on YouTube <ArrowUpRight size={15} />
+            </a>
+          </div>
+          <div className="case-visual">
+            <div className="case-visual-main">
+              <div className="case-visual-glow" />
+              <div className="case-film-grain" />
+              <span className="case-visual-kicker">CASE FILE NO. 001</span>
+              <span className="case-visual-word">UNSOLVED<span>?</span></span>
+              <span className="case-visual-bottom">VIDEO THUMBNAIL PLACEHOLDER<br />REPLACE WITH A CASE EPISODE</span>
+              <a className="case-play" href="https://www.youtube.com/@case-k2t" target="_blank" rel="noreferrer" aria-label="Watch CASE on YouTube"><Play size={20} fill="currentColor" /></a>
+            </div>
+            <div className="case-video-strip">
+              <div className="case-thumb case-thumb-one"><span>01</span><i>THE<br />UNKNOWN</i><span>THUMBNAIL</span></div>
+              <div className="case-thumb case-thumb-two"><span>02</span><i>BEHIND<br />THE FILE</i><span>THUMBNAIL</span></div>
+              <div className="case-thumb case-thumb-three"><span>03</span><i>STILL<br />UNSOLVED</i><span>THUMBNAIL</span></div>
+              <span className="case-strip-caption">VIDEO PLACEHOLDERS · ADD YOUR EPISODES</span>
+            </div>
+            <span className="case-visual-note"><Film size={14} /> RESEARCH MEETS STORYTELLING</span>
+          </div>
+        </div>
+      </section>
+
     </main>
   );
 }
