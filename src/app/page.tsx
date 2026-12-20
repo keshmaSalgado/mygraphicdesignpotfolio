@@ -353,6 +353,34 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="services section-shell section-space" id="services">
+        <div className="section-heading section-heading-row">
+          <div>
+            <p className="eyebrow"><span>02</span> WHAT I BRING TO THE TABLE</p>
+            <h2>CREATIVE<br /><span>SERVICES.</span></h2>
+          </div>
+          <p className="section-aside">A flexible creative toolkit<br />for ideas worth bringing to life.</p>
+        </div>
+        <div className="service-grid">
+          {services.map(({ number, title, description, items, Icon, tone }, index) => (
+            <motion.article
+              className={`service-card tone-${tone}`}
+              key={number}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, delay: index * 0.08 }}
+            >
+              <div className="service-top"><span>{number} / 04</span><span className="service-icon"><Icon size={20} /></span></div>
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <div className="service-items">{items.map((item) => <span key={item}>{item}</span>)}</div>
+              <div className="service-arrow"><ArrowUpRight size={17} /></div>
+            </motion.article>
+          ))}
+        </div>
+      </section>
+
     </main>
   );
 }
