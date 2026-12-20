@@ -509,6 +509,41 @@ export default function Home() {
         <p className="tool-note"><Blend size={14} /> Tools change. Curiosity stays.</p>
       </section>
 
+      <section className="experience section-shell section-space">
+        <div className="section-heading">
+          <p className="eyebrow"><span>06</span> EXPERIENCE & EDUCATION</p>
+          <h2>GROWING BY<br /><span>DESIGN.</span></h2>
+        </div>
+        <div className="timeline">
+          <article className="timeline-entry">
+            <span className="timeline-date">JUNE 2026 — DECEMBER 2026</span>
+            <div className="timeline-copy">
+              <span className="timeline-type">EXPERIENCE</span>
+              <h3>Intern Software Engineer</h3>
+              <p className="timeline-org">Intelligent Software Solutions <span>(ISS)</span></p>
+              <p className="timeline-description">
+                Collaborated with UI/UX developers, implemented frontend interfaces,
+                contributed to digital products and supported user experience improvements.
+              </p>
+            </div>
+            <ArrowUpRight className="timeline-arrow" size={18} />
+          </article>
+          <article className="timeline-entry">
+            <span className="timeline-date">UNDERGRADUATE STUDIES</span>
+            <div className="timeline-copy">
+              <span className="timeline-type">EDUCATION</span>
+              <h3>BSc Software Engineering</h3>
+              <p className="timeline-org">Cardiff Metropolitan University <span>via ICBT Campus</span></p>
+              <p className="timeline-description">
+                Building a technical foundation that informs how I think about digital
+                experiences, creative tools and the people who use them.
+              </p>
+            </div>
+            <ArrowUpRight className="timeline-arrow" size={18} />
+          </article>
+        </div>
+      </section>
+
     </main>
   );
 }
