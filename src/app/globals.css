@@ -148,3 +148,22 @@ h1, h2, h3, p { margin-top: 0; }
 .fact-icon { display: grid; place-items: center; width: 29px; height: 29px; flex: 0 0 29px; border: 1px solid rgba(166,138,255,.25); color: var(--purple); }
 .about-facts small { display: block; margin-top: 5px; color: #817e89; font-size: 7px; letter-spacing: .1em; }
 
+.services { border-top: 1px solid var(--line); }
+.section-heading-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; }
+.section-heading-row .section-heading, .section-heading-row h2 { margin-bottom: 0; }
+.section-aside { margin: 0 0 6px; color: #97949f; font-size: 11px; line-height: 1.75; }
+.service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.service-card { position: relative; min-height: 295px; padding: 21px 19px 22px; background: linear-gradient(148deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); border: 1px solid rgba(255,255,255,.09); transition: transform .3s ease, border-color .3s ease, background .3s ease; }
+.service-card:hover { transform: translateY(-5px); background: linear-gradient(148deg, rgba(255,255,255,.075), rgba(255,255,255,.02)); border-color: rgba(255,255,255,.2); }
+.service-top { display: flex; justify-content: space-between; align-items: center; color: #77747f; font-size: 8px; letter-spacing: .12em; }
+.service-icon { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.12); color: var(--purple); }
+.tone-blue .service-icon { color: var(--blue); }
+.tone-orange .service-icon { color: var(--orange); }
+.tone-mint .service-icon { color: #8edbc3; }
+.service-card h3 { margin: 23px 0 9px; font-size: 19px; line-height: 1.15; letter-spacing: -.05em; font-weight: 550; }
+.service-card > p { min-height: 59px; color: #9a97a2; font-size: 10px; line-height: 1.7; margin: 0; }
+.service-items { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.service-items span { padding: 6px 7px; border: 1px solid rgba(255,255,255,.1); color: #a9a6b0; font-size: 7px; }
+.service-arrow { position: absolute; right: 19px; top: 71px; color: #716e78; transition: color .2s, transform .2s; }
+.service-card:hover .service-arrow { color: #fff; transform: translate(2px,-2px); }
+
