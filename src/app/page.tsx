@@ -381,6 +381,72 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="work section-shell section-space" id="work">
+        <div className="section-heading section-heading-row work-heading">
+          <div>
+            <p className="eyebrow"><span>03</span> A FEW CREATIVE DIRECTIONS</p>
+            <h2>SELECTED<br /><span>WORK.</span></h2>
+          </div>
+          <p className="section-aside">A window into what I love making.<br />Big ideas, made visual.</p>
+        </div>
+        <div className="work-notice">
+          <Sparkles size={15} />
+          <span>VISUAL PLACEHOLDERS — Swap these concept previews for your own project work before publishing.</span>
+        </div>
+        <div className="filter-list" role="group" aria-label="Filter portfolio projects">
+          {filters.map((filter) => (
+            <button
+              key={filter}
+              type="button"
+              onClick={() => setActiveFilter(filter)}
+              className={activeFilter === filter ? "filter-active" : ""}
+              aria-pressed={activeFilter === filter}
+            >
+              {filter}<span>{filter === "All work" ? "05" : String(projects.filter((project) => project.category === filter).length).padStart(2, "0")}</span>
+            </button>
+          ))}
+        </div>
+        <motion.div className="project-grid" layout>
+          <AnimatePresence mode="popLayout">
+            {visibleProjects.map((project, index) => (
+              <motion.article
+                className={`project-card project-${project.className}`}
+                key={project.number}
+                layout
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: 0.35, delay: index * 0.035 }}
+              >
+                <a className="project-link" href="#contact" aria-label={`Discuss a project like ${project.title}`}>
+                  <div
+                    className="project-image"
+                    role="img"
+                    aria-label={`Concept visual placeholder for ${project.title}`}
+                    style={{ backgroundImage: `url("${project.image}")` }}
+                  >
+                    <div className="project-image-overlay" />
+                    <span className="project-number">{project.number} / 05</span>
+                    <span className="placeholder-tag">CONCEPT PREVIEW</span>
+                    <div className="project-art-copy">
+                      <span>{project.type.toUpperCase()}</span>
+                      <strong>{project.className === "campaign" ? <>MAKE<br />A SCENE.</> : project.className === "advertisement" ? <>FORM<br />FOLLOWS<br />FEELING.</> : project.className === "film" ? <>EVERY FRAME<br />TELLS MORE.</> : project.className === "motion" ? <>MOVE<br />WITH INTENT.</> : <>IMAGINE<br />OTHERWISE.</>}</strong>
+                    </div>
+                    {project.className === "film" && <span className="project-play"><Play size={18} fill="currentColor" /></span>}
+                    <span className="project-open"><ArrowUpRight size={18} /></span>
+                  </div>
+                  <div className="project-meta">
+                    <div><h3>{project.title}</h3><span>{project.description}</span></div>
+                    <span className="project-category">{project.category}</span>
+                  </div>
+                </a>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+        <a className="work-foot-link" href="#contact">Have a project in mind? <span>Let&apos;s make it happen <ArrowUpRight size={14} /></span></a>
+      </section>
+
     </main>
   );
 }
