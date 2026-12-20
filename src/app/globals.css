@@ -216,3 +216,39 @@ h1, h2, h3, p { margin-top: 0; }
 .work-foot-link span { display: inline-flex; align-items: center; gap: 9px; color: #eeeaf6; }
 .work-foot-link span svg { color: var(--purple); }
 
+.case-section { position: relative; overflow: hidden; background: linear-gradient(105deg, #121116, #17151d 49%, #101014); border-block: 1px solid rgba(255,255,255,.09); }
+.case-section:before { content: ""; position: absolute; width: 42vw; height: 42vw; border-radius: 50%; left: -20vw; top: -20vw; background: rgba(134,82,102,.13); filter: blur(80px); }
+.case-inner { position: relative; display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 74px; padding-block: 115px; }
+.case-copy .eyebrow { margin-bottom: 37px; }
+.case-brand { display: flex; align-items: center; gap: 11px; margin-bottom: 30px; }
+.case-brand-icon { color: #e3b18d; }
+.case-brand > span:last-child { display: flex; flex-direction: column; gap: 3px; font-size: 13px; letter-spacing: .22em; font-weight: 700; }
+.case-brand small { font-size: 6px; letter-spacing: .16em; color: #9a949f; font-weight: 400; }
+.case-copy h2 { margin: 0 0 20px; font-size: clamp(45px, 5.2vw, 65px); line-height: .94; letter-spacing: -.075em; }
+.case-copy h2 span { color: #e49a70; }
+.case-description { max-width: 365px; color: #a9a5ae; font-size: 11px; line-height: 1.8; margin-bottom: 23px; }
+.button-light { background: #ece5dc; color: #171417; font-weight: 700; }
+.button-light:hover { background: #fff7eb; }
+.case-visual { position: relative; }
+.case-visual-main { position: relative; min-height: 355px; aspect-ratio: 1.55; overflow: hidden; border: 1px solid rgba(255,255,255,.15); background: radial-gradient(ellipse at 57% 49%, rgba(154,93,76,.32), transparent 27%), radial-gradient(ellipse at 38% 50%, rgba(67,64,78,.75), transparent 45%), linear-gradient(125deg, #111217, #2a252b 52%, #0c0c10); }
+.case-visual-main:before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.018) 4px); opacity: .6; }
+.case-visual-glow { position: absolute; width: 55%; height: 120%; top: -14%; left: 23%; border-radius: 50%; border: 1px solid rgba(224,175,143,.16); box-shadow: 0 0 55px rgba(161,99,81,.16), inset 0 0 60px rgba(161,99,81,.09); transform: rotate(18deg); }
+.case-film-grain { position: absolute; inset: 0; opacity: .4; background-image: radial-gradient(rgba(255,255,255,.7) .5px, transparent .7px); background-size: 5px 5px; mask-image: linear-gradient(120deg, black, transparent 80%); }
+.case-visual-kicker, .case-visual-bottom { position: absolute; left: 23px; color: rgba(239,225,215,.6); font-size: 7px; letter-spacing: .17em; line-height: 1.7; }
+.case-visual-kicker { top: 22px; }
+.case-visual-bottom { bottom: 20px; }
+.case-visual-word { position: absolute; inset: 0; display: grid; place-items: center; color: #ece1d9; font-size: clamp(39px, 6vw, 82px); letter-spacing: .12em; font-weight: 700; text-shadow: 0 4px 35px rgba(0,0,0,.75); }
+.case-visual-word span { display: inline-block; margin-left: 7px; color: #e49a70; }
+.case-play { position: absolute; right: 22px; bottom: 22px; z-index: 3; width: 42px; height: 42px; display: grid; place-items: center; color: #171316; background: #e9b38e; border-radius: 50%; transition: transform .2s; }
+.case-play:hover { transform: scale(1.08); }
+.case-video-strip { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; padding-bottom: 18px; }
+.case-thumb { position: relative; aspect-ratio: 1.8; display: flex; flex-direction: column; justify-content: space-between; padding: 9px; border: 1px solid rgba(255,255,255,.14); background: linear-gradient(145deg, #353139, #17161a 72%); color: #c8c0bb; }
+.case-thumb:after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(202,132,100,.18), transparent 50%); }
+.case-thumb-two { background: linear-gradient(145deg, #28333c, #191719 75%); }
+.case-thumb-three { background: linear-gradient(145deg, #42313a, #171519 75%); }
+.case-thumb span, .case-thumb i { position: relative; z-index: 1; font-size: 6px; letter-spacing: .12em; }
+.case-thumb i { font-size: clamp(10px, 1.4vw, 17px); line-height: .95; letter-spacing: -.04em; font-style: normal; font-weight: 700; }
+.case-strip-caption { position: absolute; right: 0; bottom: 0; color: #817a83; font-size: 6px; letter-spacing: .12em; }
+.case-visual-note { display: flex; align-items: center; gap: 8px; color: #96909a; font-size: 7px; letter-spacing: .15em; margin-top: 8px; }
+.case-visual-note svg { color: #df9b76; }
+
