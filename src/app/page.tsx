@@ -19,6 +19,8 @@ import {
   Palette,
   Play,
   Sparkles,
+  Moon,
+  Sun,
   WandSparkles,
   X,
 } from "lucide-react";
@@ -163,6 +165,7 @@ export default function Home() {
   const [activeFilter, setActiveFilter] = useState("All work");
   const [menuOpen, setMenuOpen] = useState(false);
   const [formMessage, setFormMessage] = useState("");
+  const [lightMode, setLightMode] = useState(false);
 
   const visibleProjects =
     activeFilter === "All work"
@@ -189,7 +192,7 @@ export default function Home() {
   }
 
   return (
-    <main>
+    <main className={lightMode ? "theme-light" : undefined}>
       <header className="site-header">
         <a className="wordmark" href="#home" aria-label="Keshma Salgado, home">
           <span className="wordmark-mark"><span className="wordmark-mark-letter">K</span><span className="wordmark-mark-dot">.</span></span>
@@ -202,6 +205,16 @@ export default function Home() {
           <a href="#case" onClick={closeMenu}>YouTube</a>
           <a href="#contact" onClick={closeMenu}>Contact</a>
         </nav>
+        <button
+          className="theme-toggle"
+          type="button"
+          aria-label={lightMode ? "Switch to dark mode" : "Switch to light mode"}
+          aria-pressed={lightMode}
+          onClick={() => setLightMode((current) => !current)}
+        >
+          {lightMode ? <Moon size={15} /> : <Sun size={15} />}
+          <span>{lightMode ? "Dark" : "Light"}</span>
+        </button>
         <a className="header-cta" href="#contact">Let&apos;s talk <ArrowUpRight size={14} /></a>
         <button
           className="menu-toggle"
