@@ -620,7 +620,10 @@ export default function Home() {
         <div className="contact-grid">
           <div className="contact-details">
             <span className="contact-label">SAY HELLO</span>
-            <a className="contact-email" href="mailto:keshmasalgado11@gmail.com">keshmasalgado11<br className="desktop-break" />@gmail.com <ArrowUpRight size={18} /></a>
+            <a className="contact-email" href="mailto:keshmasalgado11@gmail.com">
+              <span className="contact-email-text">keshmasalgado11<br className="desktop-break" />@gmail.com</span>
+              <ArrowUpRight size={18} />
+            </a>
             <div className="contact-socials">
               {socialLinks.map(({ name, href, mark }) => (
                 <a key={name} href={href} target="_blank" rel="noreferrer" aria-label={name}>
