@@ -11,6 +11,11 @@ export const metadata: Metadata = {
       "Designing ideas into visual experiences. Creative design, video editing and digital storytelling from Sri Lanka.",
     type: "website",
   },
+  icons: {
+    icon: "/keshma-favicon.png",
+    shortcut: "/keshma-favicon.png",
+    apple: "/keshma-favicon.png",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

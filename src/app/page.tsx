@@ -24,7 +24,21 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 
-const projects = [
+const forgottenWalletImage = "/forgotten-wallet-honesty.jpg";
+const forgottenWalletVideo = "https://youtube.com/shorts/abh8KPwC5uY";
+
+type Project = {
+  number: string;
+  title: string;
+  category: string;
+  type: string;
+  className: string;
+  image: string;
+  description: string;
+  href?: string;
+};
+
+const projects: Project[] = [
   {
     number: "01",
     title: "Social media campaign",
@@ -178,7 +192,7 @@ export default function Home() {
     <main>
       <header className="site-header">
         <a className="wordmark" href="#home" aria-label="Keshma Salgado, home">
-          <span className="wordmark-mark">K<span>.</span></span>
+          <span className="wordmark-mark"><span className="wordmark-mark-letter">K</span><span className="wordmark-mark-dot">.</span></span>
           <span className="wordmark-copy">KESHMA SALGADO<small>CREATIVE PORTFOLIO</small></span>
         </a>
         <nav className={`main-nav${menuOpen ? " is-open" : ""}`} aria-label="Main navigation">
@@ -391,7 +405,7 @@ export default function Home() {
         </div>
         <div className="work-notice">
           <Sparkles size={15} />
-          <span>VISUAL PLACEHOLDERS — Swap these concept previews for your own project work before publishing.</span>
+          <span>PROJECT PREVIEWS — Open a card to explore the direction or watch the linked work.</span>
         </div>
         <div className="filter-list" role="group" aria-label="Filter portfolio projects">
           {filters.map((filter) => (
@@ -402,7 +416,7 @@ export default function Home() {
               className={activeFilter === filter ? "filter-active" : ""}
               aria-pressed={activeFilter === filter}
             >
-              {filter}<span>{filter === "All work" ? "05" : String(projects.filter((project) => project.category === filter).length).padStart(2, "0")}</span>
+              {filter}<span>{filter === "All work" ? String(projects.length).padStart(2, "0") : String(projects.filter((project) => project.category === filter).length).padStart(2, "0")}</span>
             </button>
           ))}
         </div>
@@ -418,16 +432,22 @@ export default function Home() {
                 exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.35, delay: index * 0.035 }}
               >
-                <a className="project-link" href="#contact" aria-label={`Discuss a project like ${project.title}`}>
+                <a
+                  className="project-link"
+                  href={project.href ?? "#contact"}
+                  target={project.href ? "_blank" : undefined}
+                  rel={project.href ? "noreferrer" : undefined}
+                  aria-label={project.href ? `Watch ${project.title} on YouTube` : `Discuss a project like ${project.title}`}
+                >
                   <div
                     className="project-image"
                     role="img"
-                    aria-label={`Concept visual placeholder for ${project.title}`}
+                    aria-label={`Project visual for ${project.title}`}
                     style={{ backgroundImage: `url("${project.image}")` }}
                   >
                     <div className="project-image-overlay" />
-                    <span className="project-number">{project.number} / 05</span>
-                    <span className="placeholder-tag">CONCEPT PREVIEW</span>
+                    <span className="project-number">{project.number} / {String(projects.length).padStart(2, "0")}</span>
+                    <span className="placeholder-tag">{project.href ? "WATCH ON YOUTUBE" : "CONCEPT PREVIEW"}</span>
                     <div className="project-art-copy">
                       <span>{project.type.toUpperCase()}</span>
                       <strong>{project.className === "campaign" ? <>MAKE<br />A SCENE.</> : project.className === "advertisement" ? <>FORM<br />FOLLOWS<br />FEELING.</> : project.className === "film" ? <>EVERY FRAME<br />TELLS MORE.</> : project.className === "motion" ? <>MOVE<br />WITH INTENT.</> : <>IMAGINE<br />OTHERWISE.</>}</strong>
@@ -448,6 +468,38 @@ export default function Home() {
       </section>
 
       <section className="case-section" id="case">
+        <div className="youtube-highlight section-shell">
+          <div className="youtube-highlight-copy">
+            <p className="eyebrow"><span>SHORT 01</span> LATEST YOUTUBE WORK</p>
+            <h3>THE FORGOTTEN<br /><span>WALLET.</span></h3>
+            {/* <a className="youtube-highlight-channel" href="https://www.youtube.com/@case-k2t" target="_blank" rel="noreferrer">
+              <CirclePlay size={15} /> <span>CASE</span> STORIES THAT STAY WITH YOU <ArrowUpRight size={13} />
+            </a> */}
+            <p className="youtube-highlight-description">
+              An AI-generated short about a simple choice, a forgotten wallet and the
+              value of doing the honest thing.
+            </p>
+            <a className="button button-light" href={forgottenWalletVideo} target="_blank" rel="noreferrer">
+              Watch the Short <ArrowUpRight size={15} />
+            </a>
+          </div>
+          <a
+            className="youtube-highlight-card"
+            href={forgottenWalletVideo}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Watch The Forgotten Wallet — Honesty on YouTube"
+          >
+            <div
+              className="youtube-highlight-image"
+              style={{ backgroundImage: `url("${forgottenWalletImage}")` }}
+            >
+              <span className="youtube-highlight-label">AI SHORT · HONESTY</span>
+              <span className="youtube-highlight-play"><Play size={20} fill="currentColor" /></span>
+              <span className="youtube-highlight-title">THE FORGOTTEN WALLET <i>— HONESTY</i></span>
+            </div>
+          </a>
+        </div>
         <div className="case-inner section-shell">
           <div className="case-copy">
             <p className="eyebrow"><span>04</span> A STORY IN EVERY FRAME</p>
@@ -592,7 +644,7 @@ export default function Home() {
 
       <footer className="site-footer section-shell">
         <a className="wordmark footer-wordmark" href="#home" aria-label="Back to top">
-          <span className="wordmark-mark">K<span>.</span></span>
+          <span className="wordmark-mark"><span className="wordmark-mark-letter">K</span><span className="wordmark-mark-dot">.</span></span>
           <span className="wordmark-copy">KESHMA SALGADO<small>DESIGNING IDEAS INTO VISUAL EXPERIENCES</small></span>
         </a>
         <span className="footer-note">MADE WITH CURIOSITY <span>✳</span> SRI LANKA</span>
